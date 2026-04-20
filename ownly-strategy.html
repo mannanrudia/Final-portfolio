@@ -46,6 +46,51 @@
         .cs-manifesto h3 { font-family: var(--font-accent); font-size: clamp(2rem, 5vw, 4rem); color: #fff; margin-bottom: 1rem; }
         .cs-manifesto p { font-size: 1.2rem; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto; }
         .cs-nav { display: flex; justify-content: space-between; align-items: center; border-top: 2px dashed #ccc; padding: 3rem 3rem 5rem; max-width: 1100px; margin: 0 auto; }
+
+        /* ── MOBILE RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .cs-hero { min-height: 70vh; }
+            .cs-hero-content { padding: 2rem 1.5rem; }
+            .cs-body { padding: 3rem 1.2rem; }
+            .cs-section { margin-bottom: 3.5rem; }
+            .cs-quote { padding: 2rem 1.5rem; }
+
+            /* Side-by-side image+text flex → column */
+            [style*="display: flex; gap: 3rem; align-items: flex-start; margin-bottom: 5rem"] {
+                flex-direction: column !important;
+                gap: 2rem !important;
+            }
+            [style*="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2rem"] {
+                gap: 1.2rem !important;
+            }
+            [style*="flex: 1; min-width: 0; display: flex; justify-content: center; padding: 3rem 1rem 3rem 0"] {
+                padding: 0 !important;
+            }
+
+            /* Pillars: 3-col → 1-col */
+            .cs-pillars { grid-template-columns: 1fr !important; gap: 1.2rem; }
+
+            /* Compare table: allow horizontal scroll on mobile */
+            .cs-compare { overflow-x: auto; }
+            .cs-compare-row { min-width: 480px; }
+
+            /* Manifesto: tighter padding */
+            .cs-manifesto { padding: 2.5rem 1.5rem; border-radius: 16px; }
+            .cs-manifesto h3 { font-size: clamp(1.6rem, 7vw, 3rem); }
+            .cs-manifesto p { font-size: 1rem; }
+
+            /* Nav buttons: stack */
+            .cs-nav { flex-direction: column; gap: 1rem; padding: 2rem 1.2rem 3.5rem; align-items: stretch; }
+            .cs-nav .page-btn { text-align: center; }
+
+            /* Timeline gap */
+            .cs-timeline-item { gap: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .cs-hero-content { padding: 1.5rem 1rem; }
+            .cs-manifesto h3 { font-size: clamp(1.4rem, 8vw, 2.5rem); }
+        }
     </style>
 </head>
 <body>

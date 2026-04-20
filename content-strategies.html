@@ -191,6 +191,78 @@
             background: rgba(252,128,25,0.25); pointer-events: none;
             animation: ripple 0.6s ease-out forwards;
         }
+
+        /* ── FULL-WIDTH CARD (card 05) ── */
+        .brand-card--full { grid-column: span 2; }
+
+        /* ── CLOSING QUOTE ── */
+        .strat-closing-quote-wrap {
+            padding: 6rem 4rem; background: #f4f3ee; text-align: center;
+        }
+        .strat-closing-quote-card {
+            display: inline-block; transform: rotate(-1deg); max-width: 800px;
+            background: #fff; border-radius: 16px; padding: 3rem 4rem;
+            box-shadow: 4px 4px 0 #111; border: 2px solid #111; position: relative;
+        }
+        .strat-closing-q-line1 {
+            font-family: var(--font-quote); font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+            font-style: italic; color: #111; line-height: 1.4; margin: 0 0 0.4rem 0;
+        }
+        .strat-closing-q-line2 {
+            font-family: var(--font-quote); font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+            font-style: italic; color: var(--accent); line-height: 1.4; margin: 0 0 1.5rem 0;
+        }
+
+        /* ── PERSONALITY BLURB ── */
+        .strat-personality-blurb {
+            min-height: 50vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 4rem 3rem; overflow: hidden;
+        }
+        .strat-personality-quote {
+            font-family: var(--font-quote);
+            font-size: clamp(1.1rem, 2.4vw, 2.5rem);
+            font-weight: 500; color: #111; line-height: 1.35;
+            letter-spacing: -0.02em; margin: 0 0 0.8rem 0;
+            max-width: 900px;
+        }
+        .strat-personality-sub {
+            font-family: var(--font-body);
+            font-size: clamp(0.75rem, 1.5vw, 1.2rem);
+            font-weight: 800; color: var(--accent);
+            letter-spacing: 0.18em; text-transform: uppercase; margin: 0;
+        }
+
+        /* ── MOBILE FIXES ── */
+        @media (max-width: 768px) {
+            /* Hide hero floating card that overflows on mobile */
+            .strat-hero .zine-floating-card { display: none; }
+            /* Hero stickers: reduce size and contain */
+            .fl-sticker { font-size: 4rem !important; }
+            .fl-sticker:nth-child(2) { display: none; }
+
+            /* Closing quote: full-width padding */
+            .strat-closing-quote-wrap { padding: 3rem 1.2rem; }
+            .strat-closing-quote-card { padding: 2rem 1.5rem; transform: none; width: 100%; }
+
+            /* Personality blurb: wrap and readable sizes */
+            .strat-personality-blurb { padding: 3rem 1.5rem; min-height: auto; }
+            .strat-personality-quote { font-size: clamp(1rem, 4.5vw, 1.6rem); }
+            .strat-personality-sub { font-size: clamp(0.65rem, 3vw, 0.9rem); letter-spacing: 0.08em; }
+
+            /* Cards: stack to single column, full-width card too */
+            .brand-card--full { grid-column: span 1 !important; }
+            .brand-card--full .brand-card-img-wrapper { height: 260px !important; }
+
+            /* Win banner: tighter gap */
+            .win-banner { gap: 2rem; padding: 2.5rem 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .strat-closing-q-line1,
+            .strat-closing-q-line2 { font-size: 1.1rem; }
+            .fl-sticker { display: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -326,7 +398,7 @@
                 </a>
 
                 <!-- 05 — Namma Creator Carnival -->
-                <a href="namma-carnival.html" class="brand-card " style="grid-column: span 2; transition-delay: 0.4s;">
+                <a href="namma-carnival.html" class="brand-card brand-card--full" style="transition-delay: 0.4s;">
                     <div class="brand-card-img-wrapper" style="height: 460px;">
                         <div class="tape-deco" style="top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg);"></div>
                         <span class="brand-tag" style="background: #111; box-shadow: none; border: 2px solid var(--accent);">Event Hosting · Creator Community</span>
@@ -359,13 +431,13 @@
         </div>
 
         <!-- ── CLOSING QUOTE ── -->
-        <div style="padding: 6rem 4rem; background: #f4f3ee; text-align: center;">
-            <div style="display: inline-block; transform: rotate(-1deg); max-width: 800px; background: #fff; border-radius: 16px; padding: 3rem 4rem; box-shadow: 4px 4px 0 #111; border: 2px solid #111; position: relative;">
+        <div class="strat-closing-quote-wrap">
+            <div class="strat-closing-quote-card">
                 <div style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 80px; height: 18px; background: rgba(255,75,43,0.4); border-radius: 4px;"></div>
-                <p style="font-family: var(--font-quote); font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-style: italic; color: #111; line-height: 1.4; margin: 0 0 0.4rem 0; white-space: nowrap;">
+                <p class="strat-closing-q-line1">
                     &ldquo;I don&rsquo;t pitch ideas that look good on slides.
                 </p>
-                <p style="font-family: var(--font-quote); font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-style: italic; color: var(--accent); line-height: 1.4; margin: 0 0 1.5rem 0; white-space: nowrap;">
+                <p class="strat-closing-q-line2">
                     I build ones that actually move product.&rdquo;
                 </p>
                 <p style="font-family: var(--font-body); font-size: 1rem; color: #888; margin: 0;">&mdash; Mannan, somewhere between a whiteboard and a stadium</p>
@@ -374,11 +446,11 @@
 
 
         <!-- ── MANNAN CORE: PERSONALITY BLURB ── -->
-        <section style="min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 3rem; overflow: hidden;">
-            <p style="font-family: var(--font-quote); font-size: min(2.4vw, 2.5rem); white-space: nowrap; font-weight: 500; color: #111; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 0.4rem 0;">
+        <section class="strat-personality-blurb">
+            <p class="strat-personality-quote">
                 &ldquo;I don&rsquo;t optimize for the algorithm; I optimize for human connection.&rdquo;
             </p>
-            <p style="font-family: var(--font-body); font-size: min(2.8vw, 1.2rem); white-space: nowrap; font-weight: 800; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin: 0;">
+            <p class="strat-personality-sub">
                 Content Producer &amp; Strategist &mdash; Bringing your vision to life.
             </p>
         </section>

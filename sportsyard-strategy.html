@@ -43,6 +43,46 @@
         .az-item:hover .az-letter { color: #fff; }
         .az-item .az-word { font-family: var(--font-body); font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 600; margin-top: 0.4rem; display: block; letter-spacing: 1px; text-transform: uppercase; }
         .cs-nav { display: flex; justify-content: space-between; align-items: center; border-top: 2px dashed #ccc; padding: 3rem 3rem 5rem; max-width: 1100px; margin: 0 auto; }
+
+        /* ── MOBILE RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .cs-hero { min-height: 70vh; }
+            .cs-hero-content { padding: 2rem 1.5rem; }
+            .cs-body { padding: 3rem 1.2rem; }
+            .cs-section { margin-bottom: 3.5rem; }
+            .cs-quote { padding: 2rem 1.5rem; }
+
+            /* Side-by-side image+text flex → column */
+            [style*="display: flex; gap: 4rem; align-items: center; margin-bottom: 5rem"] {
+                flex-direction: column !important;
+                gap: 2rem !important;
+            }
+            [style*="flex: 1.2; min-width: 0; display: flex; gap: 2rem; align-items: flex-start; padding: 3rem 1rem"] {
+                flex-direction: column !important;
+                padding: 0 !important;
+                gap: 1.5rem !important;
+            }
+
+            /* Pillars: 3-col → 1-col */
+            .cs-pillars { grid-template-columns: 1fr !important; gap: 1.2rem; }
+
+            /* AZ Map: 4-col → 2-col */
+            .az-map { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
+
+            /* Nav buttons: stack */
+            .cs-nav { flex-direction: column; gap: 1rem; padding: 2rem 1.2rem 3.5rem; align-items: stretch; }
+            .cs-nav .page-btn { text-align: center; }
+
+            /* Timeline gap */
+            .cs-timeline-item { gap: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .cs-hero-content { padding: 1.5rem 1rem; }
+            .az-map { grid-template-columns: repeat(2, 1fr) !important; }
+            .az-item .az-letter { font-size: 1.5rem; }
+            .az-item .az-word { font-size: 0.75rem; }
+        }
     </style>
 </head>
 <body>
