@@ -128,6 +128,30 @@ window.addEventListener('load', () => {
 
 // Profile Pic Interaction (Removed as requested)
 
+// ── INSTAGRAM FOLLOWER COUNTER ──
+(function() {
+    const IG_FOLLOWER_COUNT = 6756;
+    const counters = document.querySelectorAll('.ig-follower-count');
+    if (!counters.length) return;
+
+    counters.forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target') || IG_FOLLOWER_COUNT, 10);
+        const start = Math.max(0, target - 220);
+        const duration = 900;
+        const startTime = performance.now();
+
+        function tick(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(start + (target - start) * eased);
+            el.textContent = value.toLocaleString('en-US');
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+    });
+})();
+
 
 // ── JUMPING STICKY NOTE GAME ──
 (function() {

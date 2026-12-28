@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Content Producer | Mannan Rudia</title>
+    <title>Content Creator | Mannan Rudia</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
     <style>
@@ -48,9 +48,9 @@
         .play-btn-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-3px); }
 
         .view-count-badge {
-            position: absolute; top: -15px; right: -15px; background: #ff4500; color: #fff; 
-            font-family: var(--font-accent); padding: 8px 14px; transform: rotate(12deg); 
-            z-index: 50; box-shadow: 5px 5px 0 #111; border: 2px solid #111; font-size: 1rem;
+            position: absolute; top: -22px; right: -10px; background: #ff4500; color: #fff; 
+            font-family: var(--font-accent); padding: 7px 13px; transform: rotate(6deg) translateZ(2px); 
+            z-index: 80; box-shadow: 5px 5px 0 #111; border: 2px solid #111; font-size: 0.92rem;
             letter-spacing: 1px;
         }
 
@@ -85,14 +85,14 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 4rem;
             max-width: 1300px;
-            margin: -5rem auto 10rem;
+            margin: 3rem auto 8rem;
             padding: 0 2rem;
             perspective: 1000px;
         }
 
         .reel-zine-card {
             background: #fff;
-            padding: 1.2rem;
+            padding: 1.8rem 1.2rem 1.2rem;
             border: 2px solid #111;
             box-shadow: 15px 15px 0 rgba(0,0,0,0.1);
             position: relative;
@@ -100,9 +100,9 @@
             text-decoration: none;
         }
 
-        .reel-zine-card:nth-child(1) { transform: rotate(-3deg) translateY(-20px); }
-        .reel-zine-card:nth-child(2) { transform: rotate(2deg) translateY(30px); }
-        .reel-zine-card:nth-child(3) { transform: rotate(-1.5deg) translateY(-10px); }
+        .reel-zine-card:nth-child(1) { transform: rotate(-3deg) translateY(-8px); }
+        .reel-zine-card:nth-child(2) { transform: rotate(2deg) translateY(14px); }
+        .reel-zine-card:nth-child(3) { transform: rotate(-1.5deg) translateY(-4px); }
 
         .reel-zine-card:hover {
             transform: rotate(0deg) scale(1.05) translateY(-20px) !important;
@@ -117,6 +117,128 @@
             position: relative;
             overflow: hidden;
             border: 1px solid #eee;
+        }
+
+        .reel-vid-wrapper.ig-embed-wrapper {
+            aspect-ratio: auto;
+            min-height: 0;
+            background: #fff;
+            display: block;
+        }
+        .reel-vid-wrapper.ig-embed-wrapper .instagram-media,
+        .reel-vid-wrapper.ig-embed-wrapper iframe {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+        }
+        .ig-fallback-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 440px;
+            padding: 2rem 1.2rem 1.2rem;
+            background: #fafafa;
+            color: #111;
+            text-decoration: none;
+            text-align: center;
+        }
+        .ig-fallback-cta {
+            display: inline-block;
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background: #0095f6;
+            color: #fff;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        .badge-stack {
+            position: absolute;
+            top: -24px;
+            right: -6px;
+            z-index: 80;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
+            transform: rotate(2deg) translateZ(2px);
+        }
+        .view-count-badge.badge-sm {
+            position: static;
+            transform: none;
+            font-size: 0.6rem;
+            padding: 4px 8px;
+            box-shadow: 3px 3px 0 #111;
+            letter-spacing: 0.5px;
+        }
+
+        .creator-bridge-wrap {
+            max-width: 1050px;
+            margin: 0 auto 7rem;
+            padding: 0 2rem;
+        }
+        .creator-bridge-card {
+            background: #111;
+            color: #fff;
+            border: 2.5px solid #111;
+            border-radius: 20px;
+            padding: 3rem 3.5rem;
+            box-shadow: 10px 10px 0 var(--accent);
+            position: relative;
+        }
+        .creator-bridge-eyebrow {
+            font-family: var(--font-accent);
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.9rem;
+            display: block;
+        }
+        .creator-bridge-card h2 {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+            line-height: 1.25;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+        .creator-bridge-card p {
+            font-family: var(--font-body);
+            font-size: 1.08rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.86);
+            margin-bottom: 0.9rem;
+        }
+        .creator-bridge-card p:last-child { margin-bottom: 0; }
+        .creator-bridge-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.4rem;
+        }
+        .creator-bridge-pill {
+            background: rgba(255,255,255,0.08);
+            border: 1.5px solid rgba(252,128,25,0.6);
+            color: #fff;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+        }
+        @media (max-width: 768px) {
+            .creator-bridge-card { padding: 2rem 1.4rem; }
+            .creator-bridge-wrap { margin-bottom: 4rem; padding: 0 1rem; }
         }
 
         .reel-card-info {
@@ -158,7 +280,7 @@
             .zine-hero { padding: 7rem 1.2rem 3rem; min-height: auto; }
             .zine-hero h1 { font-size: clamp(2.5rem, 12vw, 5rem) !important; }
             .zine-hero p { font-size: 1.1rem !important; }
-            .reels-zine-grid { gap: 4rem; padding: 0 1rem; margin: 0 auto 4rem; }
+            .reels-zine-grid { gap: 4rem; padding: 0 1rem; margin: 2.2rem auto 4rem; }
             .reel-card-info h3 { font-size: 0.9rem; }
             .reel-card-info p { font-size: 0.85rem; }
             .view-count-badge { font-size: 0.75rem; padding: 5px 10px; }
@@ -190,7 +312,7 @@
         
         <div style="text-align: center; max-width: 900px; position: relative; z-index: 5;" class="reveal-on-scroll">
             <span style="font-family: var(--font-accent); font-size: 1.2rem; color: #666; letter-spacing: 4px; text-transform: uppercase;">The Visual Operator</span>
-            <h1 class="zine-massive-text" style="color: #111; margin: 1rem 0; font-size: clamp(3rem, 10vw, 8rem);">Content<br><span class="zine-accent-highlight" style="font-size: 0.9em; color: var(--accent);">Producer.</span></h1>
+            <h1 class="zine-massive-text" style="color: #111; margin: 1rem 0; font-size: clamp(3rem, 10vw, 8rem);">Content<br><span class="zine-accent-highlight" style="font-size: 0.9em; color: var(--accent);">Creator.</span></h1>
             <p style="font-family: var(--font-quote); font-size: 1.8rem; font-style: italic; color: #444; line-height: 1.3;">"Crafting high-octane narratives for personal brands and regional business powerhouses."</p>
         </div>
     </header>
@@ -198,19 +320,25 @@
     <main>
         
         <!-- Clickable note -->
-        <div style="text-align: center; padding: 1.5rem 2rem 0; margin-bottom: -1rem;">
-            <span style="font-family: var(--font-accent); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); background: rgba(252,128,25,0.1); padding: 8px 20px; border-radius: 30px; border: 1.5px solid var(--accent);">✦ All content is clickable — tap to watch ✦</span>
+        <div style="text-align: center; padding: 2rem 2rem 0.5rem;">
+            <span style="display: inline-block; font-family: var(--font-accent); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); background: rgba(252,128,25,0.1); padding: 8px 20px; border-radius: 30px; border: 1.5px solid var(--accent);">✦ All content is clickable — tap to watch ✦</span>
         </div>
         <!-- REELS ZINE GRID (01, 02, 03) -->
-        <div class="reels-zine-grid">
+        <div class="reels-zine-grid" style="align-items: start;">
             
             <!-- 01: Retention -->
             <div class="reel-zine-card reveal-on-scroll">
                 <div class="zine-num-tag">01</div>
                 <div class="zine-tape top-left" style="background: rgba(255, 100, 100, 0.45);"></div>
                 <div class="view-count-badge">3.8M VIEWS</div>
-                <div class="reel-vid-wrapper">
-                    <iframe src="https://www.instagram.com/reel/DQG8Zrhkjzh/embed" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe>
+                <div class="reel-vid-wrapper ig-embed-wrapper">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DQG8Zrhkjzh/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/reel/DQG8Zrhkjzh/" target="_blank" rel="noopener" class="ig-fallback-card">
+                            <span style="font-family: var(--font-accent); font-size: 0.85rem;">@mannan_rudia · 3.8M Views</span>
+                            <span style="font-size: 2.5rem;">🔥</span>
+                            <span class="ig-fallback-cta">View more on Instagram</span>
+                        </a>
+                    </blockquote>
                 </div>
                 <div class="reel-card-info">
                     <h3>Viral Retention↗</h3>
@@ -219,17 +347,26 @@
                 <div class="card-sticker" style="bottom: -20px; right: -20px; font-size: 3rem;">🔥</div>
             </div>
 
-            <!-- 02: Growth -->
+            <!-- 02: Storytelling Video -->
             <div class="reel-zine-card reveal-on-scroll">
                 <div class="zine-num-tag">02</div>
-                <div class="zine-tape top-right" style="background: rgba(100, 255, 100, 0.45);"></div>
-                <div class="view-count-badge" style="background: #111;">500K VIEWS</div>
-                <div class="reel-vid-wrapper">
-                    <iframe src="https://www.instagram.com/reel/DWOUdXGkmoN/embed" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe>
+                <div class="zine-tape top-left" style="background: rgba(100, 255, 100, 0.45);"></div>
+                <div class="badge-stack">
+                    <div class="view-count-badge" style="position: static; transform: none; background: #111;">STORYTELLING</div>
+                    <div class="view-count-badge badge-sm" style="background: var(--accent);">500K VIEWS</div>
+                </div>
+                <div class="reel-vid-wrapper ig-embed-wrapper">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Da8Be2dyLD0/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/reel/Da8Be2dyLD0/" target="_blank" rel="noopener" class="ig-fallback-card">
+                            <span style="font-family: var(--font-accent); font-size: 0.85rem;">@mannan_rudia · Storytelling</span>
+                            <span style="font-size: 2.5rem;">🎬</span>
+                            <span class="ig-fallback-cta">View more on Instagram</span>
+                        </a>
+                    </blockquote>
                 </div>
                 <div class="reel-card-info">
-                    <h3>Growth Engine↗</h3>
-                    <p>Strategic content positioning driving organic authority.</p>
+                    <h3>Storytelling Video↗</h3>
+                    <p>Narrative-driven editing where every cut earns the next second.</p>
                 </div>
                 <div class="card-sticker" style="top: 50%; left: -30px; font-size: 2.5rem;">📈</div>
             </div>
@@ -239,17 +376,39 @@
                 <div class="zine-num-tag">03</div>
                 <div class="zine-tape top-left" style="width: 120px; background: rgba(100, 100, 255, 0.45);"></div>
                 <div class="view-count-badge" style="background: #007bb5;">MY FAV</div>
-                <div class="reel-vid-wrapper">
-                    <iframe src="https://www.instagram.com/reel/DPquCBkkgWx/embed" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media"></iframe>
+                <div class="reel-vid-wrapper ig-embed-wrapper">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPquCBkkgWx/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/reel/DPquCBkkgWx/" target="_blank" rel="noopener" class="ig-fallback-card">
+                            <span style="font-family: var(--font-accent); font-size: 0.85rem;">@mannan_rudia · Personal Vibe</span>
+                            <span style="font-size: 2.5rem;">🌎</span>
+                            <span class="ig-fallback-cta">View more on Instagram</span>
+                        </a>
+                    </blockquote>
                 </div>
                 <div class="reel-card-info">
                     <h3>Personal Vibe↗</h3>
                     <p>Cinematic aesthetics merged with personal storytelling.</p>
                 </div>
-                <div class="card-sticker" style="bottom: 10px; left: -20px; font-size: 3rem;">🌎</div>
+                <div class="card-sticker" style="bottom: -18px; right: -16px; font-size: 2.6rem;">🌎</div>
             </div>
 
         </div>
+
+        <!-- CREATOR-FIRST APPROACH BRIDGE -->
+        <section class="creator-bridge-wrap reveal-on-scroll">
+            <div class="creator-bridge-card">
+                <span class="creator-bridge-eyebrow">Creator-First DNA · 16M+ Channel Views</span>
+                <h2>&ldquo;Being a creator first means I don&rsquo;t guess what works &mdash; I repeat it.&rdquo;</h2>
+                <p>With <strong style="color: var(--accent);">16M+ views</strong> on my own channel, I understand the exact psychology behind why creators hesitate on camera, what hooks an audience in 0.5 seconds, and how to push influencers out of their comfort zone when hosting live brand campaigns.</p>
+                <p>I know how to engineer <strong style="color: #fff;">repeated viral videos</strong> &mdash; and turn that creator instinct into scalable campaigns that <strong style="color: var(--accent);">help brands grow</strong>.</p>
+                <div class="creator-bridge-pills">
+                    <span class="creator-bridge-pill">Creator-First Direction</span>
+                    <span class="creator-bridge-pill">Influencer Campaign Hosting</span>
+                    <span class="creator-bridge-pill">Repeatable Viral Playbook</span>
+                    <span class="creator-bridge-pill">Brand Growth</span>
+                </div>
+            </div>
+        </section>
 
         <!-- SECTION 5: CONTENT FOR BRANDS -->
         <div style="padding: 10rem 2rem 5rem; background: #fff; position: relative;">
@@ -501,6 +660,7 @@
         </div>
     </main>
 
+    <script async src="https://www.instagram.com/embed.js"></script>
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
