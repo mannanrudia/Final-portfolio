@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand &amp; Community Builder | Mannan Rudia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root { --acai: #6c00a3; --acai-soft: #f5ecfb; }
+        body { background-color: #f4f3ee; color: #111; overflow-x: hidden; }
+
+        /* ── HERO: MONTAGE FIRST ── */
+        .bc-hero {
+            padding: 6.8rem 2rem 3.5rem;
+            text-align: center;
+            background: linear-gradient(180deg, #f6f0fa 0%, #f4f3ee 100%);
+        }
+        .bc-hero-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .acai-brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #fff;
+            border: 1px solid rgba(108, 0, 163, 0.18);
+            border-radius: 999px;
+            padding: 0.35rem 1rem 0.35rem 0.4rem;
+            box-shadow: 0 6px 20px rgba(108, 0, 163, 0.08);
+            margin-bottom: 1.4rem;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .acai-brand-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(108, 0, 163, 0.14);
+        }
+        .acai-brand-pill img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--acai);
+            display: block;
+        }
+        .acai-brand-pill span {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--acai);
+        }
+
+        .bc-hero h1 {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            color: #111;
+            margin-bottom: 0.9rem;
+        }
+        .bc-hero h1 em {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-weight: 600;
+            color: var(--acai);
+        }
+        .bc-hero-sub {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-size: clamp(1rem, 1.8vw, 1.3rem);
+            color: #444;
+            max-width: 620px;
+            margin: 0 auto 2rem;
+            line-height: 1.45;
+        }
+
+        /* Compact Hero Montage Video */
+        .hero-montage-wrap {
+            max-width: 620px;
+            margin: 0 auto 1.6rem;
+            background: #111;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .hero-montage-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+        .hero-montage-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .hero-montage-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 1.1rem;
+            background: #141414;
+            color: rgba(255, 255, 255, 0.82);
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+        .hero-montage-caption a {
+            color: #e2b8ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .hero-montage-caption a:hover { text-decoration: underline; }
+
+        .bc-hero-summary {
+            font-family: var(--font-body);
+            font-size: 0.96rem;
+            color: #4a4a4a;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        /* ── S-CURVED CREATIVE STORY PATH ── */
+        .story-path-section {
+            position: relative;
+            max-width: 960px;
+            margin: 1.5rem auto 4rem;
+            padding: 2rem 1.5rem 1rem;
+        }
+        .story-path-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .story-eyebrow {
+            font-family: var(--font-body);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--acai);
+            display: block;
+            margin-bottom: 0.45rem;
+        }
+        .story-path-intro h2 {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+            letter-spacing: -0.02em;
+            color: #111;
+        }
+
+        /* S-curve SVG Spine behind the 4 levels */
+        .s-curve-canvas {
+            position: relative;
+        }
+        .s-curve-svg {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 340px;
+            height: calc(100% - 40px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+        }
+
+        .story-levels {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        /* Each Level: 2-column alternating layout around the curve */
+        .story-level {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            transition: transform 0.25s ease;
+        }
+        .story-level:hover .level-node {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        .story-level.is-reversed .level-text { order: 2; }
+        .story-level.is-reversed .level-proof { order: 1; justify-self: end; }
+        .story-level:not(.is-reversed) .level-proof { justify-self: start; }
+
+        /* Elegant center node dot on S-curve */
+        .level-node {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2.5px solid var(--acai);
+            box-shadow: 0 4px 14px rgba(108, 0, 163, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--acai);
+            z-index: 4;
+        }
+
+        .level-text {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 16px;
+            padding: 1.7rem 1.9rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+        }
+        .level-tag {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--acai);
+            background: var(--acai-soft);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+        .level-text h3 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            line-height: 1.15;
+            color: #111;
+            margin-bottom: 0.7rem;
+        }
+        .level-quote {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: #222;
+            border-left: 3px solid var(--acai);
+            padding-left: 0.85rem;
+            margin-bottom: 0.85rem;
+        }
+        .level-copy {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 0.9rem;
+        }
+        .level-copy strong { color: #111; font-weight: 700; }
+        .level-proof-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--acai);
+            text-decoration: none;
+            border-bottom: 1.5px solid rgba(108, 0, 163, 0.3);
+            padding-bottom: 1px;
+            transition: border-color 0.2s ease;
+        }
+        .level-proof-link:hover { border-color: var(--acai); }
+
+        /* Compact Proof-of-Work Media Cards */
+        .level-proof {
+            width: 100%;
+            max-width: 280px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 0.65rem;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+        }
+        .proof-media-box {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fafafa;
+        }
+        .proof-media-box .instagram-media,
+        .proof-media-box iframe {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .proof-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0.25rem 0.15rem;
+            font-family: var(--font-body);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #555;
+        }
+        .proof-caption strong {
+            color: #111;
+            font-weight: 700;
+        }
+        .proof-pill {
+            flex-shrink: 0;
+            background: var(--acai-soft);
+            color: var(--acai);
+            font-weight: 800;
+            font-size: 0.68rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Compact visual proof for Level 02 (Community Funnel thumb) & Level 03 (Systems card) */
+        .proof-video-thumb {
+            display: block;
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #111;
+        }
+        .proof-video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .proof-video-thumb:hover img { transform: scale(1.05); }
+        .proof-thumb-play {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.22);
+        }
+        .proof-thumb-play span {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.94);
+            color: #e00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            padding-left: 2px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .proof-system-card {
+            background: #141218;
+            color: #fff;
+            border-radius: 10px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .sys-step {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 0.55rem 0.7rem;
+        }
+        .sys-num {
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #e2b8ff;
+            background: rgba(108, 0, 163, 0.45);
+            padding: 0.15rem 0.4rem;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        .sys-step div {
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            line-height: 1.3;
+            color: rgba(255, 255, 255, 0.86);
+        }
+        .sys-step strong { color: #fff; display: block; font-size: 0.78rem; }
+
+        .proof-ig-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 240px;
+            padding: 1.5rem 1rem 1rem;
+            background: #faf7fc;
+            color: #111;
+            text-decoration: none;
+            text-align: center;
+        }
+        .proof-ig-fallback-btn {
+            width: 100%;
+            padding: 0.55rem 0.8rem;
+            background: var(--acai);
+            color: #fff;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.76rem;
+        }
+
+        /* ── END OF S-CURVE: CONVERGENCE SYNTHESIS ── */
+        .story-convergence {
+            max-width: 720px;
+            margin: 4rem auto 1rem;
+            background: #141218;
+            color: #fff;
+            border-radius: 20px;
+            padding: 2.4rem 2.6rem;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 24px 55px rgba(108, 0, 163, 0.16);
+        }
+        .story-convergence .story-eyebrow { color: #d8a6ff; margin-bottom: 0.6rem; }
+        .story-convergence h2 {
+            font-family: var(--font-quote);
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+            line-height: 1.35;
+            color: #fff;
+            margin-bottom: 0.9rem;
+        }
+        .story-convergence p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 560px;
+            margin: 0 auto 1.4rem;
+        }
+        .conv-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .conv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 999px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        .conv-btn:hover { transform: translateY(-2px); }
+        .conv-btn-primary { background: var(--acai); color: #fff; }
+        .conv-btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+        @media (max-width: 820px) {
+            .s-curve-svg, .level-node { display: none; }
+            .story-levels { gap: 2.4rem; }
+            .story-level {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                padding-left: 1.1rem;
+                border-left: 2px dashed rgba(108, 0, 163, 0.35);
+            }
+            .story-level.is-reversed .level-text { order: 1; }
+            .story-level.is-reversed .level-proof { order: 2; justify-self: start; }
+            .level-proof { max-width: 300px; }
+            .story-convergence { padding: 1.8rem 1.4rem; margin-top: 2.5rem; }
+        }
+        @media (max-width: 600px) {
+            .bc-hero { padding: 5.5rem 1.1rem 2.5rem; }
+            .story-path-section { padding: 1rem 1rem 0.5rem; }
+            .level-text { padding: 1.3rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-pill">
+        <a href="index.html#work" class="pill-btn pill-logo" style="border: 2px solid #111; box-shadow: 3px 3px 0 #111;">mr</a>
+        <div class="top-right-links">
+            <a href="index.html#work" class="pill-btn" style="border: 2px solid #111; box-shadow: 3px 3px 0 #111;">← back home</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO SECTION: MONTAGE ON TOP ── -->
+    <header class="bc-hero">
+        <div class="bc-hero-inner reveal-on-scroll">
+            <a href="https://www.instagram.com/acaitheoryindia/" target="_blank" rel="noopener" class="acai-brand-pill">
+                <img src="acai-theory-logo.jpg" alt="Açaí Theory">
+                <span>Marketing &amp; Growth Lead · Açaí Theory ↗</span>
+            </a>
+
+            <h1>Brand &amp; <em>Community</em> Builder.</h1>
+            <p class="bc-hero-sub">&ldquo;Content pulls people into the room. The room becomes the next campaign.&rdquo;</p>
+
+            <!-- Hero Montage Video -->
+            <div class="hero-montage-wrap">
+                <div class="hero-montage-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/c1Y8e1OvNhA?rel=0"
+                        title="Community Builder — Hero Montage"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="hero-montage-caption">
+                    <span>Hero Montage · Community Builder in Action</span>
+                    <a href="https://youtu.be/c1Y8e1OvNhA" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                </div>
+            </div>
+
+            <p class="bc-hero-summary">
+                At Açaí Theory, I didn&rsquo;t separate content, events, systems, and creators into silos &mdash; I wired them into one continuous loop that packed stores every weekend and scaled brand culture across Bangalore.
+            </p>
+        </div>
+    </header>
+
+    <!-- ── S-CURVED CREATIVE STORY PATH (4 LEVELS + INLINE PROOF) ── -->
+    <main>
+        <section class="story-path-section">
+            <div class="story-path-intro">
+                <span class="story-eyebrow">The 4-Stage Growth Loop</span>
+                <h2>How One Skill Feeds the Next.</h2>
+            </div>
+
+            <div class="s-curve-canvas">
+                <!-- S-Curved SVG Path -->
+                <svg class="s-curve-svg" viewBox="0 0 340 1600" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                        d="M 170 0
+                           C 40 160, 40 280, 170 400
+                           C 300 520, 300 680, 170 800
+                           C 40 920, 40 1080, 170 1200
+                           C 300 1320, 300 1460, 170 1600"
+                        fill="none"
+                        stroke="#6c00a3"
+                        stroke-width="2.5"
+                        stroke-dasharray="7 7"
+                        stroke-linecap="round" />
+                </svg>
+
+                <div class="story-levels">
+
+                    <!-- LEVEL 01 (was 4) -->
+                    <article class="story-level">
+                        <div class="level-node">01</div>
+                        <div class="level-text">
+                            <span class="level-tag">Level 01 · Creators &amp; Extroverted Formats</span>
+                            <h3>Extroverted Viral content strategy</h3>
+                            <p class="level-quote">&ldquo;Push creators out of their comfort zone, keep the squad hungry, and build extroverted formats the internet actually shares.&rdquo;</p>
+                            <p class="level-copy">Directed two influencer campaigns &mdash; a <strong>50-creator campaign for the Koramangala store launch</strong> and a <strong>15-creator campaign</strong> &mdash; scripting bespoke angles for each creator. On top of that, built street <strong>VoxPop</strong> and an entire <strong>Dating Show</strong> whose episode hit <strong>900K views</strong>.</p>
+                            <a href="https://www.instagram.com/reel/Dd0RQfAyC_o/" target="_blank" rel="noopener" class="level-proof-link">Watch 900K Dating Show Episode ↗</a>
+                        </div>
+
+                        <div class="level-proof">
+                            <div class="proof-media-box">
+                                <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dd0RQfAyC_o/" data-instgrm-version="14">
+                                    <a href="https://www.instagram.com/reel/Dd0RQfAyC_o/" target="_blank" rel="noopener" class="proof-ig-fallback">
+                                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--acai);">@acaitheoryindia · 900K Views</span>
+                                        <span style="font-size: 2rem;">💘</span>
+                                        <span class="proof-ig-fallback-btn">Watch Dating Show Reel ↗</span>
+                                    </a>
+                                </blockquote>
+                            </div>
+                            <div class="proof-caption">
+                                <strong>In-Store Dating Show</strong>
+                                <span class="proof-pill">900K+ Views</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LEVEL 02 (was 2) -->
+                    <article class="story-level is-reversed">
+                        <div class="level-node">02</div>
+                        <div class="level-text">
+                            <span class="level-tag">Level 02 · The Community Funnel</span>
+                            <h3>Building Active Community</h3>
+                            <p class="level-quote">&ldquo;Create content → bring people over → shoot with them → post it → pull an even bigger crowd next weekend.&rdquo;</p>
+                            <p class="level-copy">For 1.5 months straight, I hosted offbeat Gen Z cultural events every single weekend &mdash; teaming up with Instagram run clubs and local collectives to pull <strong>50 people into a 20-person space</strong>, turning live store energy into the ad for next week&rsquo;s drop.</p>
+                            <a href="https://youtu.be/c1Y8e1OvNhA" target="_blank" rel="noopener" class="level-proof-link">Watch Hero Community Montage ↗</a>
+                        </div>
+
+                        <div class="level-proof">
+                            <a href="https://youtu.be/c1Y8e1OvNhA" target="_blank" rel="noopener" class="proof-video-thumb">
+                                <img src="https://img.youtube.com/vi/c1Y8e1OvNhA/maxresdefault.jpg" alt="Community Builder Montage">
+                                <div class="proof-thumb-play"><span>▶</span></div>
+                            </a>
+                            <div class="proof-caption">
+                                <strong>Weekend Community Funnel</strong>
+                                <span class="proof-pill">Every Weekend</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LEVEL 03 (was 1) -->
+                    <article class="story-level">
+                        <div class="level-node">03</div>
+                        <div class="level-text">
+                            <span class="level-tag">Level 03 · Content-First Architecture</span>
+                            <h3>Weekly Store Launch campaigns</h3>
+                            <p class="level-quote">&ldquo;Most brands open a store first and figure out reels later. I plan the week &mdash; and the store &mdash; content-first.&rdquo;</p>
+                            <p class="level-copy">I planned, strategized, shot, and edited the entire weekly calendar. When new stores expanded, I helped design spatial touches and ideate what goes where so the store itself generated stories &mdash; including turning Açaí Theory&rsquo;s <strong>1-year birthday</strong> into the <strong>World&rsquo;s Largest Watermelon Feta Sandwich</strong> and a <strong>12:00 AM healthy cake surprise</strong> for the founders.</p>
+                            <a href="https://www.instagram.com/reel/DfrmAxYPl3R/" target="_blank" rel="noopener" class="level-proof-link">Watch Birthday Sandwich Reel ↗</a>
+                        </div>
+
+                        <div class="level-proof">
+                            <div class="proof-media-box">
+                                <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfrmAxYPl3R/" data-instgrm-version="14">
+                                    <a href="https://www.instagram.com/reel/DfrmAxYPl3R/" target="_blank" rel="noopener" class="proof-ig-fallback">
+                                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--acai);">@acaitheoryindia</span>
+                                        <span style="font-size: 2rem;">🍉</span>
+                                        <span class="proof-ig-fallback-btn">Watch Watermelon Feta Reel ↗</span>
+                                    </a>
+                                </blockquote>
+                            </div>
+                            <div class="proof-caption">
+                                <strong>1-Yr Birthday Guerrilla Reel</strong>
+                                <span class="proof-pill">Content-First</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LEVEL 04 (was 3) -->
+                    <article class="story-level is-reversed">
+                        <div class="level-node">04</div>
+                        <div class="level-text">
+                            <span class="level-tag">Level 04 · Execution Machinery</span>
+                            <h3>Human-First Automation + AI</h3>
+                            <p class="level-quote">&ldquo;It doesn&rsquo;t matter who does it or how &mdash; we have a problem, we build the machine, we solve it.&rdquo;</p>
+                            <p class="level-copy">Ideas mean nothing without shipping. I built systems that run even when I&rsquo;m unavailable &mdash; <strong>human-based automation with AI layered on top</strong>, managing multiple editors and workflows so daily output never bottlenecks.</p>
+                            <a href="tools.html" class="level-proof-link">Explore My System &amp; AI Stack ↗</a>
+                        </div>
+
+                        <div class="level-proof">
+                            <div class="proof-system-card">
+                                <div class="sys-step">
+                                    <span class="sys-num">01</span>
+                                    <div><strong>Ideation &amp; Brief System</strong>Weekly calendar mapped &amp; templated</div>
+                                </div>
+                                <div class="sys-step">
+                                    <span class="sys-num">02</span>
+                                    <div><strong>Multi-Editor Pipeline</strong>Human workflows that run without me</div>
+                                </div>
+                                <div class="sys-step">
+                                    <span class="sys-num">03</span>
+                                    <div><strong>AI Acceleration Layer</strong>Faster hooks, cuts &amp; problem solving</div>
+                                </div>
+                            </div>
+                            <div class="proof-caption">
+                                <strong>Self-Running Ops Loop</strong>
+                                <span class="proof-pill">People + AI</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- CONVERGENCE: HOW IT ALL PACKS TOGETHER -->
+            <div class="story-convergence">
+                <span class="story-eyebrow">Where All 4 Levels Meet</span>
+                <h2>&ldquo;Content sparks the crowd, events turn strangers into regulars, systems keep it shipping, and creators multiply the reach.&rdquo;</h2>
+                <p>That&rsquo;s the complete Brand &amp; Community Builder playbook &mdash; not isolated campaigns, but one flywheel built to scale.</p>
+                <div class="conv-actions">
+                    <a href="https://www.instagram.com/acaitheoryindia/" target="_blank" rel="noopener" class="conv-btn conv-btn-primary">See @acaitheoryindia ↗</a>
+                    <a href="https://youtu.be/c1Y8e1OvNhA" target="_blank" rel="noopener" class="conv-btn conv-btn-ghost">▶ Rewatch Hero Montage</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Permanent Navigation Footer -->
+        <div class="pagination-row">
+            <a href="content-strategies.html" class="page-btn">← Strategy Case Studies</a>
+            <a href="index.html#work" class="page-btn">Home →</a>
+        </div>
+    </main>
+
+    <script async src="https://www.instagram.com/embed.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script src="custom-cursor.js"></script>
+</body>
+</html>

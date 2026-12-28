@@ -150,6 +150,24 @@ window.addEventListener('load', () => {
 
         requestAnimationFrame(tick);
     });
+
+    const viewCounters = document.querySelectorAll('.ig-views-count');
+    viewCounters.forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target') || 16, 10);
+        const start = Math.max(0, target - 6);
+        const duration = 900;
+        const startTime = performance.now();
+
+        function tickViews(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(start + (target - start) * eased);
+            el.textContent = value + 'M+';
+            if (progress < 1) requestAnimationFrame(tickViews);
+        }
+
+        requestAnimationFrame(tickViews);
+    });
 })();
 
 
