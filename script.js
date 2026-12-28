@@ -130,7 +130,7 @@ window.addEventListener('load', () => {
 
 // ── INSTAGRAM FOLLOWER COUNTER ──
 (function() {
-    const IG_FOLLOWER_COUNT = 6756;
+    const IG_FOLLOWER_COUNT = 7400;
     const counters = document.querySelectorAll('.ig-follower-count');
     if (!counters.length) return;
 
